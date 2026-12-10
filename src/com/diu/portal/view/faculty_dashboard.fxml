@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<BorderPane prefHeight="760.0" prefWidth="1280.0"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.diu.portal.controller.FacultyController"
+            stylesheets="@styles.css"
+            styleClass="app-background">
+
+    <!-- ========== LEFT SIDEBAR (230px) ========== -->
+    <left>
+        <VBox styleClass="sidebar" spacing="0">
+            <VBox spacing="8" styleClass="sidebar-header">
+                <VBox styleClass="sidebar-logo-frame">
+                    <ImageView fitWidth="172.0" preserveRatio="true" smooth="true">
+                        <image>
+                            <Image url="@diu_logo.png"/>
+                        </image>
+                    </ImageView>
+                </VBox>
+                <HBox alignment="CENTER_LEFT" spacing="6">
+                    <Label text="FACULTY PORTAL" styleClass="sidebar-brand-role"
+                           style="-fx-text-fill: #93C5FD; -fx-font-weight: bold; -fx-font-size: 10.5px;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="ERP" style="-fx-background-color: #16A34A; -fx-text-fill: #FFFFFF; -fx-font-size: 9.5px; -fx-font-weight: bold; -fx-padding: 1 6 1 6; -fx-background-radius: 4;"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="4" style="-fx-padding: 16 12 16 12;">
+                <Label text="FACULTY MENU" styleClass="sidebar-section-label"/>
+                <Button fx:id="btnDashboard" text="Dashboard" onAction="#showDashboard"
+                        maxWidth="Infinity" styleClass="nav-btn-active">
+                    <graphic>
+                        <StackPane minWidth="16" prefWidth="16" maxWidth="16" minHeight="16" prefHeight="16" maxHeight="16">
+                            <SVGPath content="M1 1h5.5v5.5H1V1zm7.5 0H14v5.5H8.5V1zM1 8.5h5.5V14H1V8.5zm7.5 0H14V14H8.5V8.5z" styleClass="nav-icon"/>
+                        </StackPane>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnProfile" text="My Profile" onAction="#showProfile"
+                        maxWidth="Infinity" styleClass="nav-btn">
+                    <graphic>
+                        <StackPane minWidth="16" prefWidth="16" maxWidth="16" minHeight="16" prefHeight="16" maxHeight="16">
+                            <SVGPath content="M7.5 1.8a2.7 2.7 0 1 1 0 5.4 2.7 2.7 0 0 1 0-5.4zM2.2 12.8c0-2.5 2.4-4.2 5.3-4.2s5.3 1.7 5.3 4.2v.9H2.2v-.9z" styleClass="nav-icon"/>
+                        </StackPane>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnMyCourses" text="My Courses" onAction="#showMyCourses"
+                        maxWidth="Infinity" styleClass="nav-btn">
+                    <graphic>
+                        <StackPane minWidth="16" prefWidth="16" maxWidth="16" minHeight="16" prefHeight="16" maxHeight="16">
+                            <SVGPath content="M1.5 2.5h4.3c.9 0 1.4.4 1.7 1.1V13c-.6-.5-1.3-.8-2.2-.8H1.5V2.5zm12 0H9.2c-.9 0-1.4.4-1.7 1.1V13c.6-.5 1.3-.8 2.2-.8h3.8V2.5z" styleClass="nav-icon"/>
+                        </StackPane>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnStudents" text="Enrolled Students" onAction="#showStudents"
+                        maxWidth="Infinity" styleClass="nav-btn">
+                    <graphic>
+                        <StackPane minWidth="16" prefWidth="16" maxWidth="16" minHeight="16" prefHeight="16" maxHeight="16">
+                            <SVGPath content="M5.2 2a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM1 12.6c0-2.1 1.9-3.6 4.2-3.6s4.2 1.5 4.2 3.6v.9H1v-.9zm9.8-9.6a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zm.2 5.2c1.8 0 3.5 1.3 3.5 3.1v1.2H10.5v-1.2c0-1.1-.4-2.1-1.1-2.8.5-.2 1-.3 1.6-.3z" styleClass="nav-icon"/>
+                        </StackPane>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnAssessments" text="Assignments &amp; Quizzes" onAction="#showAssessments"
+                        maxWidth="Infinity" styleClass="nav-btn">
+                    <graphic>
+                        <StackPane minWidth="16" prefWidth="16" maxWidth="16" minHeight="16" prefHeight="16" maxHeight="16">
+                            <SVGPath content="M10.8 1.7l2.5 2.5-7.8 7.8H3v-2.5l7.8-7.8zm-8.8 11h11v1.3H2v-1.3z" styleClass="nav-icon"/>
+                        </StackPane>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnRoutine" text="Class Routine" onAction="#showRoutine"
+                        maxWidth="Infinity" styleClass="nav-btn">
+                    <graphic>
+                        <StackPane minWidth="16" prefWidth="16" maxWidth="16" minHeight="16" prefHeight="16" maxHeight="16">
+                            <SVGPath content="M4 1.5h1v1.5h5V1.5h1V3h1.5A1.5 1.5 0 0 1 14 4.5v8A1.5 1.5 0 0 1 12.5 14h-10A1.5 1.5 0 0 1 1 12.5v-8A1.5 1.5 0 0 1 2.5 3H4V1.5zm-1.5 4.2v6.8h10V5.7h-10z" styleClass="nav-icon"/>
+                        </StackPane>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnScheduling" text="Smart Schedule" onAction="#showScheduling"
+                        maxWidth="Infinity" styleClass="nav-btn">
+                    <graphic>
+                        <StackPane minWidth="16" prefWidth="16" maxWidth="16" minHeight="16" prefHeight="16" maxHeight="16">
+                            <SVGPath content="M7.5 1a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm-.7 3.2h1.4v3.4l2.4 1.4-.7 1.2-3.1-1.8V4.2z" styleClass="nav-icon"/>
+                        </StackPane>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnMarks" text="Enter Marks" onAction="#showMarksManagement"
+                        maxWidth="Infinity" styleClass="nav-btn">
+                    <graphic>
+                        <StackPane minWidth="16" prefWidth="16" maxWidth="16" minHeight="16" prefHeight="16" maxHeight="16">
+                            <SVGPath content="M2.5 2h10v2H2.5V2zm0 3.5h6.5v2H2.5v-2zm0 3.5h8.5v2H2.5V9zm0 3.5h5v1.5h-5v-1.5z" styleClass="nav-icon"/>
+                        </StackPane>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnAttendance" text="Attendance" onAction="#showAttendance"
+                        maxWidth="Infinity" styleClass="nav-btn">
+                    <graphic>
+                        <StackPane minWidth="16" prefWidth="16" maxWidth="16" minHeight="16" prefHeight="16" maxHeight="16">
+                            <SVGPath content="M6.2 12.2L2.4 8.4l1.2-1.2 2.6 2.6L12.4 3.6l1.2 1.2-7.4 7.4z" styleClass="nav-icon"/>
+                        </StackPane>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnResults" text="Results" onAction="#showResults"
+                        maxWidth="Infinity" styleClass="nav-btn">
+                    <graphic>
+                        <StackPane minWidth="16" prefWidth="16" maxWidth="16" minHeight="16" prefHeight="16" maxHeight="16">
+                            <SVGPath content="M2 13h2.4V8H2v5zm4.2 0h2.4V2.5H6.2V13zm4.2 0h2.4V5.5h-2.4V13z" styleClass="nav-icon"/>
+                        </StackPane>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnMessages" text="Messages" onAction="#showMessages"
+                        maxWidth="Infinity" styleClass="nav-btn">
+                    <graphic>
+                        <StackPane minWidth="16" prefWidth="16" maxWidth="16" minHeight="16" prefHeight="16" maxHeight="16">
+                            <SVGPath content="M2.5 2h10A1.5 1.5 0 0 1 14 3.5v6A1.5 1.5 0 0 1 12.5 11H6L3 13.5V11H2.5A1.5 1.5 0 0 1 1 9.5v-6A1.5 1.5 0 0 1 2.5 2z" styleClass="nav-icon"/>
+                        </StackPane>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnSupportTickets" text="Support Ticket" onAction="#showSupportTickets"
+                        maxWidth="Infinity" styleClass="nav-btn">
+                    <graphic>
+                        <StackPane minWidth="16" prefWidth="16" maxWidth="16" minHeight="16" prefHeight="16" maxHeight="16">
+                            <SVGPath content="M2 3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v2.3a1.7 1.7 0 0 0 0 3.4v2.3A1.5 1.5 0 0 1 12.5 13h-9A1.5 1.5 0 0 1 2 11.5V9.2a1.7 1.7 0 0 0 0-3.4V3.5zM5.5 6h5v1.4h-5V6zm0 2.6h3.5V10H5.5V8.6z" styleClass="nav-icon"/>
+                        </StackPane>
+                    </graphic>
+                </Button>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox style="-fx-padding: 14 12 18 12; -fx-border-color: #233B63 transparent transparent transparent; -fx-border-width: 1 0 0 0;">
+                <Button text="Logout" onAction="#handleLogout"
+                        maxWidth="Infinity" styleClass="logout-btn">
+                    <graphic>
+                        <StackPane minWidth="16" prefWidth="16" maxWidth="16" minHeight="16" prefHeight="16" maxHeight="16">
+                            <SVGPath content="M6 2H2.8A1.3 1.3 0 0 0 1.5 3.3v8.4A1.3 1.3 0 0 0 2.8 13H6v-1.5H3V3.5h3V2zm4.2 2.2l3.3 3.3-3.3 3.3-1.1-1.1 1.5-1.5H5.5V6.8h5.1L9.1 5.3l1.1-1.1z" styleClass="nav-icon"/>
+                        </StackPane>
+                    </graphic>
+                </Button>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- ========== CENTER WORKSPACE ========== -->
+    <center>
+        <VBox spacing="0" styleClass="app-background">
+            <HBox alignment="CENTER_LEFT" spacing="14" styleClass="topbar">
+                <Button fx:id="btnBack" onAction="#handleBack" styleClass="back-nav-btn"
+                        accessibleText="Back" visible="false" managed="false">
+                    <graphic>
+                        <SVGPath content="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"
+                                 scaleX="0.88" scaleY="0.88" styleClass="back-nav-icon"/>
+                    </graphic>
+                    <tooltip>
+                        <Tooltip text="Go Back"/>
+                    </tooltip>
+                </Button>
+                <VBox alignment="CENTER_LEFT" spacing="1">
+                    <Label fx:id="pageTitle" text="Dashboard" styleClass="page-title"/>
+                    <Label fx:id="pageSubtitle" text="Assigned courses, assessments, and grading overview" styleClass="page-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnNotifications" text="Notifications" onAction="#showNotifications" styleClass="notif-bell-btn">
+                    <graphic>
+                        <SVGPath content="M8 1.5a4 4 0 0 0-4 4v3.1L2.6 10.5c-.2.3 0 .8.4.8h10c.4 0 .6-.5.4-.8L12 8.6V5.5a4 4 0 0 0-4-4zM6.5 12.2a1.5 1.5 0 0 0 3 0h-3z"
+                                 styleClass="notif-bell-icon" scaleX="0.9" scaleY="0.9"/>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnThemeToggle" text="Dark Mode" onAction="#handleThemeToggle" styleClass="theme-toggle-btn">
+                    <graphic>
+                        <SVGPath content="M12.5 9.8A5.8 5.8 0 0 1 6.2 3.5c0-.6.1-1.2.3-1.7A6 6 0 1 0 14.2 9.5c-.5.2-1.1.3-1.7.3z"
+                                 styleClass="theme-icon" scaleX="0.88" scaleY="0.88"/>
+                    </graphic>
+                </Button>
+                <Label text="DIU Academic ERP" styleClass="topbar-brand-badge"/>
+                <Label text="FACULTY" styleClass="role-badge"/>
+                <Label fx:id="welcomeLabel" text="Faculty Member" styleClass="user-pill"/>
+            </HBox>
+            <Region styleClass="diu-accent-strip"/>
+
+            <StackPane fx:id="contentArea" VBox.vgrow="ALWAYS" styleClass="content-area">
+
+                <!-- ===== 1. DASHBOARD PANEL ===== -->
+                <VBox fx:id="dashboardPanel" spacing="18">
+                    <HBox spacing="16">
+                        <VBox spacing="6" styleClass="stat-card, stat-card-blue" HBox.hgrow="ALWAYS">
+                            <Label text="ASSIGNED COURSES" styleClass="stat-label"/>
+                            <Label fx:id="statCoursesLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #2563EB;"/>
+                            <Label text="Courses assigned to you" styleClass="stat-sub"/>
+                        </VBox>
+                        <VBox spacing="6" styleClass="stat-card, stat-card-navy" HBox.hgrow="ALWAYS">
+                            <Label text="ENROLLED STUDENTS" styleClass="stat-label"/>
+                            <Label fx:id="statStudentsLabel" text="0" styleClass="stat-value"/>
+                            <Label text="Total course enrollments" styleClass="stat-sub"/>
+                        </VBox>
+                        <VBox spacing="6" styleClass="stat-card, stat-card-warning" HBox.hgrow="ALWAYS">
+                            <Label text="COURSEWORK ITEMS" styleClass="stat-label"/>
+                            <Label fx:id="statAssessmentsLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #D97706;"/>
+                            <Label text="Quizzes, Assignments, Presentations" styleClass="stat-sub"/>
+                        </VBox>
+                        <VBox spacing="6" styleClass="stat-card, stat-card-success" HBox.hgrow="ALWAYS">
+                            <Label text="FINALIZED GRADES" styleClass="stat-label"/>
+                            <Label fx:id="statGradedLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #16A34A;"/>
+                            <Label text="All 7 assessments graded" styleClass="stat-sub"/>
+                        </VBox>
+                    </HBox>
+
+                    <HBox spacing="16" VBox.vgrow="ALWAYS">
+                        <VBox spacing="14" styleClass="card" prefWidth="345" minWidth="305">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label fx:id="facAvatarLabel" text="?" styleClass="avatar-sm, avatar-sm-green"
+                                       style="-fx-min-width: 38; -fx-min-height: 38; -fx-max-width: 38; -fx-max-height: 38; -fx-background-radius: 19; -fx-font-size: 13px;"/>
+                                <Label text="Faculty Profile" styleClass="section-title"/>
+                            </HBox>
+                            <Separator/>
+                            <GridPane hgap="16" vgap="12">
+                                <Label text="Faculty ID:" styleClass="profile-key" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <Label fx:id="profileFacultyId" styleClass="profile-val" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                                <Label text="Full Name:" styleClass="profile-key" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <Label fx:id="profileName" styleClass="profile-val" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                                <Label text="Username:" styleClass="profile-key" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                <Label fx:id="profileUsername" styleClass="profile-val" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                                <Label text="Email:" styleClass="profile-key" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                <Label fx:id="profileEmail" styleClass="profile-val" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                                <Label text="Phone:" styleClass="profile-key" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                                <Label fx:id="profilePhone" styleClass="profile-val" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                                <Label text="Department:" styleClass="profile-key" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                                <Label fx:id="profileDept" styleClass="profile-val" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+                                <Label text="Designation:" styleClass="profile-key" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                                <Label fx:id="profileDesig" styleClass="profile-val" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+                                <Label text="Course Load:" styleClass="profile-key" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+                                <Label fx:id="profileCourseCount" styleClass="profile-val" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+                            </GridPane>
+                            <Button text="Manage My Profile &amp; Photo" onAction="#showProfile" maxWidth="Infinity" styleClass="btn-secondary"/>
+                        </VBox>
+
+                        <VBox spacing="12" styleClass="card" HBox.hgrow="ALWAYS">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <VBox spacing="2">
+                                    <Label text="Assigned Courses Overview" styleClass="section-title"/>
+                                    <Label text="Only courses assigned to you are accessible for marks and attendance" styleClass="section-subtitle"/>
+                                </VBox>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="Attendance" onAction="#showAttendance" styleClass="btn-secondary"/>
+                                <Button text="Enter Marks" onAction="#showMarksManagement" styleClass="btn-primary"/>
+                            </HBox>
+                            <TableView fx:id="dashCoursesTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="dcCodeCol" text="Code" prefWidth="80"/>
+                                    <TableColumn fx:id="dcNameCol" text="Course Title" prefWidth="205"/>
+                                    <TableColumn fx:id="dcSecCol" text="Section" prefWidth="70"/>
+                                    <TableColumn fx:id="dcCreditCol" text="Credit" prefWidth="60"/>
+                                    <TableColumn fx:id="dcEnrolledCol" text="Enrolled" prefWidth="75"/>
+                                    <TableColumn fx:id="dcFinalizedCol" text="Finalized" prefWidth="75"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- ===== 2. MY PROFILE PANEL ===== -->
+                <VBox fx:id="profilePanel" spacing="14" visible="false" managed="false"/>
+
+                <!-- ===== 2B. MY COURSES PANEL ===== -->
+                <VBox fx:id="coursesPanel" spacing="16" visible="false" managed="false">
+                    <VBox spacing="12" VBox.vgrow="ALWAYS" styleClass="card">
+                        <VBox spacing="2">
+                            <Label text="My Assigned Courses" styleClass="section-title"/>
+                            <Label text="Inspect enrolled students or jump straight to coursework, marks, or attendance" styleClass="section-subtitle"/>
+                        </VBox>
+                        <TableView fx:id="myCoursesTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="mcCodeCol" text="Code" prefWidth="80"/>
+                                <TableColumn fx:id="mcNameCol" text="Course Title" prefWidth="215"/>
+                                <TableColumn fx:id="mcSecCol" text="Course Sec" prefWidth="85"/>
+                                <TableColumn fx:id="mcTypeCol" text="Type" prefWidth="80"/>
+                                <TableColumn fx:id="mcCreditCol" text="Credit" prefWidth="60"/>
+                                <TableColumn fx:id="mcStudentsCol" text="Enrolled" prefWidth="90"/>
+                                <TableColumn fx:id="mcFinalizedCol" text="Finalized" prefWidth="75"/>
+                                <TableColumn fx:id="mcActionsCol" text="Actions" prefWidth="280"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </VBox>
+
+                <!-- ===== 3. ENROLLED STUDENTS PANEL ===== -->
+                <VBox fx:id="studentsPanel" spacing="14" visible="false" managed="false">
+                    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card-compact">
+                        <Label text="Course:" styleClass="field-label"/>
+                        <ComboBox fx:id="studentsCourseCombo" prefWidth="240" minWidth="165" onAction="#onStudentsFilterChanged"/>
+                        <Label text="Dept:" styleClass="field-label"/>
+                        <ComboBox fx:id="studentsDeptCombo" prefWidth="135" minWidth="110" onAction="#onStudentsFilterChanged"/>
+                        <TextField fx:id="studentsSearchField" promptText="Search by Name, Student ID, or Email..."
+                                   prefWidth="220" HBox.hgrow="ALWAYS" onAction="#searchFacultyStudents" styleClass="erp-input"/>
+                        <Button text="Search" onAction="#searchFacultyStudents" styleClass="btn-navy"/>
+                        <Button text="Clear" onAction="#clearFacultyStudentSearch" styleClass="btn-secondary"/>
+                    </HBox>
+
+                    <VBox spacing="8" VBox.vgrow="ALWAYS" styleClass="card">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="Enrolled Student Directory" styleClass="section-title"/>
+                            <Label fx:id="sectionLeadershipLabel" text="Section CR / Co-CR: -" styleClass="badge-info"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="studentsCountLabel" text="Showing 0 of 0 record(s)" styleClass="muted-label"/>
+                        </HBox>
+                        <TableView fx:id="facultyStudentsTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="fsIdCol" text="Student ID" prefWidth="95"/>
+                                <TableColumn fx:id="fsNameCol" text="Full Name &amp; Role" prefWidth="205"/>
+                                <TableColumn fx:id="fsEmailCol" text="Email" prefWidth="165"/>
+                                <TableColumn fx:id="fsDeptCol" text="Department" prefWidth="80"/>
+                                <TableColumn fx:id="fsCourseCol" text="Course" prefWidth="110"/>
+                                <TableColumn fx:id="fsTotalCol" text="Result Status" prefWidth="130"/>
+                                <TableColumn fx:id="fsAttCol" text="Att %" prefWidth="70"/>
+                                <TableColumn fx:id="fsActionsCol" text="Actions" prefWidth="215"/>
+                            </columns>
+                        </TableView>
+                        <Pagination fx:id="studentsPagination" styleClass="erp-pagination" maxHeight="44"/>
+                    </VBox>
+                </VBox>
+
+                <!-- ===== 4. ASSIGNMENTS, QUIZZES & PRESENTATION PANEL ===== -->
+                <VBox fx:id="assessmentsPanel" spacing="14" visible="false" managed="false">
+                    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card-compact">
+                        <Label text="Course:" styleClass="field-label"/>
+                        <ComboBox fx:id="assessCourseCombo" prefWidth="310" onAction="#onAssessCourseSelected"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="+ New Quiz (15)" onAction="#addQuizAction" styleClass="btn-primary"/>
+                        <Button text="+ Assignment (5)" onAction="#addAssignmentAction" styleClass="btn-navy"/>
+                        <Button text="+ Presentation (8)" onAction="#addPresentationAction" styleClass="btn-secondary"/>
+                    </HBox>
+
+                    <HBox spacing="14" VBox.vgrow="ALWAYS">
+                        <!-- Left: Quizzes (3x15), Assignment (5), Presentation (8) -->
+                        <VBox spacing="10" prefWidth="440" minWidth="380">
+                            <VBox spacing="6" styleClass="card" VBox.vgrow="ALWAYS">
+                                <Label text="Quizzes (3 Quizzes × 15 Marks — Averaged)" styleClass="section-title"/>
+                                <TableView fx:id="quizListTable" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="qSlotCol" text="#" prefWidth="40"/>
+                                        <TableColumn fx:id="qTitleCol" text="Title" prefWidth="155"/>
+                                        <TableColumn fx:id="qMaxCol" text="Max" prefWidth="45"/>
+                                        <TableColumn fx:id="qDateCol" text="Date" prefWidth="85"/>
+                                        <TableColumn fx:id="qActionsCol" text="Actions" prefWidth="95"/>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+
+                            <VBox spacing="6" styleClass="card" VBox.vgrow="ALWAYS">
+                                <Label text="Assignments (5 Marks)" styleClass="section-title"/>
+                                <TableView fx:id="assignmentListTable" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="aTitleCol" text="Title" prefWidth="170"/>
+                                        <TableColumn fx:id="aMaxCol" text="Max" prefWidth="45"/>
+                                        <TableColumn fx:id="aDueCol" text="Due Date" prefWidth="85"/>
+                                        <TableColumn fx:id="aActionsCol" text="Actions" prefWidth="95"/>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+
+                            <VBox spacing="6" styleClass="card" VBox.vgrow="ALWAYS">
+                                <Label text="Presentations (8 Marks)" styleClass="section-title"/>
+                                <TableView fx:id="presentationListTable" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="pTitleCol" text="Title" prefWidth="170"/>
+                                        <TableColumn fx:id="pMaxCol" text="Max" prefWidth="45"/>
+                                        <TableColumn fx:id="pDateCol" text="Date" prefWidth="85"/>
+                                        <TableColumn fx:id="pActionsCol" text="Actions" prefWidth="95"/>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                        </VBox>
+
+                        <!-- Right: Student Grading for Selected Assessment -->
+                        <VBox spacing="10" styleClass="card" HBox.hgrow="ALWAYS">
+                            <VBox spacing="2">
+                                <Label fx:id="selectedAssessmentLabel" text="Select a Quiz, Assignment, or Presentation to grade students" styleClass="section-title"/>
+                                <Label text="Entered marks automatically sync into each student's course assessment record" styleClass="section-subtitle"/>
+                            </VBox>
+                            <TableView fx:id="assessStudentMarksTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="amStudentIdCol" text="Student ID" prefWidth="95"/>
+                                    <TableColumn fx:id="amRegCol" text="Reg. No." prefWidth="120"/>
+                                    <TableColumn fx:id="amNameCol" text="Student Name" prefWidth="185"/>
+                                    <TableColumn fx:id="amObtainedCol" text="Obtained" prefWidth="80"/>
+                                    <TableColumn fx:id="amMaxCol" text="Max" prefWidth="60"/>
+                                    <TableColumn fx:id="amActionCol" text="Action" prefWidth="110"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- ===== 5. ENTER MARKS PANEL ===== -->
+                <VBox fx:id="marksPanel" spacing="14" visible="false" managed="false">
+                    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card-compact">
+                        <Label text="Course:" styleClass="field-label"/>
+                        <ComboBox fx:id="marksCourseCombo" prefWidth="290" onAction="#onMarksCourseSelected"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <TextField fx:id="marksSearchField" promptText="Search by Name, ID, or Reg. No...."
+                                   prefWidth="240" onAction="#searchMarksStudents" styleClass="erp-input"/>
+                        <Button text="Search" onAction="#searchMarksStudents" styleClass="btn-navy"/>
+                        <Button text="Clear" onAction="#clearMarksSearch" styleClass="btn-secondary"/>
+                    </HBox>
+
+                    <VBox spacing="10" VBox.vgrow="ALWAYS" styleClass="card">
+                        <HBox alignment="CENTER_LEFT">
+                            <VBox spacing="2">
+                                <Label text="Course Marks Entry — Quiz Avg (15) + Assignment (5) + Presentation (8) + Midterm (25) + Final (40) = 93" styleClass="section-title"/>
+                                <Label text="Quiz Average = (Q1 + Q2 + Q3) / 3. Missing assessments remain Pending until all components are entered." styleClass="section-subtitle"/>
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="marksCountLabel" text="Showing 0 of 0 record(s)" styleClass="muted-label"/>
+                        </HBox>
+                        <TableView fx:id="marksTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="mStudentIdCol" text="Student ID" prefWidth="90"/>
+                                <TableColumn fx:id="mStudentNameCol" text="Student" prefWidth="185"/>
+                                <TableColumn fx:id="mQ1Col" text="Q1 /15" prefWidth="52"/>
+                                <TableColumn fx:id="mQ2Col" text="Q2 /15" prefWidth="52"/>
+                                <TableColumn fx:id="mQ3Col" text="Q3 /15" prefWidth="52"/>
+                                <TableColumn fx:id="mQAvgCol" text="Q.Avg" prefWidth="58"/>
+                                <TableColumn fx:id="mAssignCol" text="Assn /5" prefWidth="58"/>
+                                <TableColumn fx:id="mPresCol" text="Pres /8" prefWidth="58"/>
+                                <TableColumn fx:id="mMidCol" text="Mid /25" prefWidth="58"/>
+                                <TableColumn fx:id="mFinalCol" text="Final /40" prefWidth="62"/>
+                                <TableColumn fx:id="mTotalCol" text="Total /93" prefWidth="68"/>
+                                <TableColumn fx:id="mPctCol" text="Pct %" prefWidth="62"/>
+                                <TableColumn fx:id="mGradeCol" text="Grade" prefWidth="60"/>
+                                <TableColumn fx:id="mActionsCol" text="Action" prefWidth="105"/>
+                            </columns>
+                        </TableView>
+                        <Pagination fx:id="marksPagination" styleClass="erp-pagination" maxHeight="44"/>
+                    </VBox>
+                </VBox>
+
+                <!-- ===== 6. ATTENDANCE PANEL ===== -->
+                <VBox fx:id="attendancePanel" spacing="14" visible="false" managed="false">
+                    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card-compact">
+                        <Label text="Course:" styleClass="field-label"/>
+                        <ComboBox fx:id="attCourseCombo" prefWidth="245" minWidth="170" onAction="#onAttCourseSelected"/>
+                        <Label text="Class Date:" styleClass="field-label"/>
+                        <DatePicker fx:id="attDatePicker" prefWidth="135"/>
+                        <Button text="Mark All Present" onAction="#markAllPresentAction" styleClass="btn-success"/>
+                        <Button text="Mark All Absent" onAction="#markAllAbsentAction" styleClass="btn-secondary"/>
+                        <TextField fx:id="attSearchField" promptText="Search student..." prefWidth="165" HBox.hgrow="ALWAYS" styleClass="erp-input"/>
+                    </HBox>
+
+                    <VBox spacing="8" VBox.vgrow="ALWAYS" styleClass="card">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Course Attendance Tracking" styleClass="section-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="attCountLabel" text="Showing 0 of 0 record(s)" styleClass="muted-label"/>
+                        </HBox>
+                        <TableView fx:id="attendanceTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="atStudentIdCol" text="Student ID" prefWidth="95"/>
+                                <TableColumn fx:id="atNameCol" text="Student" prefWidth="215"/>
+                                <TableColumn fx:id="atDeptCol" text="Dept / Sec" prefWidth="90"/>
+                                <TableColumn fx:id="atTotalCol" text="Total" prefWidth="55"/>
+                                <TableColumn fx:id="atAttendedCol" text="Attended" prefWidth="68"/>
+                                <TableColumn fx:id="atAbsentCol" text="Absent" prefWidth="60"/>
+                                <TableColumn fx:id="atPercentCol" text="Att %" prefWidth="85"/>
+                                <TableColumn fx:id="atActionsCol" text="Actions" prefWidth="265"/>
+                            </columns>
+                        </TableView>
+                        <Pagination fx:id="attPagination" styleClass="erp-pagination" maxHeight="44"/>
+                    </VBox>
+                </VBox>
+
+                <!-- ===== 7. RESULTS PANEL ===== -->
+                <VBox fx:id="resultsPanel" spacing="14" visible="false" managed="false">
+                    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="card-compact">
+                        <Label text="Select Course:" styleClass="field-label"/>
+                        <ComboBox fx:id="resultsCourseCombo" prefWidth="290" minWidth="180" onAction="#onResultsCourseSelected"/>
+                        <TextField fx:id="resultsSearchField" promptText="Search student by Name or ID..." prefWidth="210"
+                                   HBox.hgrow="ALWAYS" styleClass="erp-input"/>
+                        <Label fx:id="resultsCourseStatsLabel" text="Select an assigned course to view results" styleClass="muted-label"/>
+                    </HBox>
+
+                    <VBox spacing="10" VBox.vgrow="ALWAYS" styleClass="card">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Course-Wise Student Results" styleClass="section-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="resultsCountLabel" text="Showing 0 of 0 record(s)" styleClass="muted-label"/>
+                        </HBox>
+                        <TableView fx:id="resultsTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="rStudentIdCol" text="Student ID" prefWidth="90"/>
+                                <TableColumn fx:id="rStudentNameCol" text="Student" prefWidth="185"/>
+                                <TableColumn fx:id="rQAvgCol" text="Q.Avg /15" prefWidth="66"/>
+                                <TableColumn fx:id="rAssignCol" text="Assn /5" prefWidth="58"/>
+                                <TableColumn fx:id="rPresCol" text="Pres /8" prefWidth="58"/>
+                                <TableColumn fx:id="rMidCol" text="Mid /25" prefWidth="58"/>
+                                <TableColumn fx:id="rFinalCol" text="Final /40" prefWidth="62"/>
+                                <TableColumn fx:id="rTotalCol" text="Total /93" prefWidth="68"/>
+                                <TableColumn fx:id="rPctCol" text="Pct %" prefWidth="62"/>
+                                <TableColumn fx:id="rAttCol" text="Att %" prefWidth="62"/>
+                                <TableColumn fx:id="rGradeCol" text="Grade" prefWidth="65"/>
+                                <TableColumn fx:id="rGPCol" text="GP" prefWidth="52"/>
+                                <TableColumn fx:id="rOverallCGPACol" text="CGPA" prefWidth="62"/>
+                            </columns>
+                        </TableView>
+                        <Pagination fx:id="resultsPagination" styleClass="erp-pagination" maxHeight="44"/>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="info-strip">
+                            <Label text="UGC Grading Scale (%):" styleClass="field-label"/>
+                            <Label text="80-100: A+(4.00)  •  75-79: A(3.75)  •  70-74: A-(3.50)  •  65-69: B+(3.25)  •  60-64: B(3.00)  •  55-59: B-(2.75)  •  50-54: C+(2.50)  •  45-49: C(2.25)  •  40-44: D(2.00)  •  0-39: F(0.00)"
+                                   styleClass="muted-label" wrapText="true"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+
+                <!-- ===== 8. MESSAGES PANEL (FACULTY <-> STUDENT) ===== -->
+                <fx:include fx:id="messagesView" source="messaging_panel.fxml"/>
+
+                <!-- ===== 9. CLASS ROUTINE & MONTHLY CALENDAR ===== -->
+                <VBox fx:id="routinePanel" spacing="14" visible="false" managed="false"/>
+
+                <!-- ===== 10. SMART QUIZ & ASSIGNMENT SCHEDULER ===== -->
+                <VBox fx:id="schedulingPanel" spacing="14" visible="false" managed="false"/>
+
+                <!-- ===== 11. NOTIFICATION INBOX ===== -->
+                <VBox fx:id="notificationsPanel" spacing="14" visible="false" managed="false"/>
+
+                <!-- ===== 12. SUPPORT TICKET PORTAL ===== -->
+                <VBox fx:id="ticketsPanel" spacing="14" visible="false" managed="false"/>
+
+                <!-- ===== IN-PAGE DETAIL VIEW (COURSE ROSTER, PROFILE, ATT. HISTORY) ===== -->
+                <VBox fx:id="detailPanel" spacing="14" visible="false" managed="false"/>
+
+            </StackPane>
+        </VBox>
+    </center>
+
+</BorderPane>

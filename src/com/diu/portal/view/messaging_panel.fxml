@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<VBox fx:id="messagesRoot" spacing="10" styleClass="chat-root"
+      visible="false" managed="false"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.diu.portal.controller.MessagingController">
+
+    <!-- Storage / Validation Error Banner -->
+    <Label fx:id="msgErrorBanner" text="" visible="false" managed="false"
+           maxWidth="Infinity" wrapText="true" styleClass="error-banner"/>
+
+    <!-- Main Split Chat Workspace -->
+    <HBox VBox.vgrow="ALWAYS" minHeight="0" styleClass="chat-container">
+
+        <!-- ========== LEFT PANEL: CONTACT / CONVERSATION LIST ========== -->
+        <VBox prefWidth="330" minWidth="255" maxWidth="380" styleClass="chat-sidebar">
+            <VBox spacing="10" styleClass="chat-sidebar-header">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label fx:id="contactDirectoryTitle" text="Directory" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="totalUnreadPill" text="All Read" styleClass="all-read-pill"/>
+                </HBox>
+
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <TextField fx:id="contactSearchField" promptText="Search contacts..."
+                               HBox.hgrow="ALWAYS" styleClass="erp-input, chat-search-input"/>
+                    <Button fx:id="clearSearchBtn" text="Clear" onAction="#clearContactSearch"
+                            visible="false" managed="false" styleClass="chat-icon-btn"/>
+                </HBox>
+
+                <HBox spacing="6">
+                    <Button fx:id="filterAllBtn" text="All Contacts" onAction="#selectAllFilter"
+                            HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="filter-pill-active"/>
+                    <Button fx:id="filterConversationsBtn" text="Conversations" onAction="#selectConversationsFilter"
+                            HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="filter-pill"/>
+                    <Button fx:id="filterNotificationsBtn" text="Notifications" onAction="#selectNotificationsFilter"
+                            visible="false" managed="false"
+                            HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="filter-pill"/>
+                </HBox>
+            </VBox>
+
+            <ScrollPane fx:id="contactScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS"
+                        styleClass="erp-scroll">
+                <VBox fx:id="contactListBox" spacing="4" style="-fx-padding: 8;"/>
+            </ScrollPane>
+        </VBox>
+
+        <!-- ========== CENTER PANEL: CONVERSATION VIEW ========== -->
+        <StackPane HBox.hgrow="ALWAYS" minWidth="0" styleClass="chat-main">
+
+            <!-- Empty State (no conversation selected) -->
+            <VBox fx:id="emptyStatePane" alignment="CENTER" spacing="12" styleClass="chat-empty-state">
+                <StackPane styleClass="empty-icon-circle">
+                    <SVGPath content="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+                             fill="#2563EB" scaleX="1.05" scaleY="1.05"/>
+                </StackPane>
+                <Label text="Select a Conversation" styleClass="section-title"/>
+                <Label fx:id="emptyStateSubtitle"
+                       text="Choose a contact from the left directory to open a private conversation."
+                       wrapText="true" maxWidth="380" textAlignment="CENTER" styleClass="muted-label"/>
+                <Label text="Private 1-on-1 Student–Faculty Messaging  •  Persistent History"
+                       styleClass="info-strip, muted-label"/>
+            </VBox>
+
+            <!-- Academic Notifications Feed (Student Announcements) -->
+            <VBox fx:id="notificationsPane" spacing="0" visible="false" managed="false">
+                <HBox alignment="CENTER_LEFT" spacing="12" styleClass="chat-header">
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <Label text="Academic Notifications &amp; Announcements" styleClass="section-title"/>
+                        <Label fx:id="notificationsCountLabel" text="Quiz &amp; Assignment updates for your enrolled sections"
+                               styleClass="muted-label"/>
+                    </VBox>
+                    <Button fx:id="markAllNotifsReadBtn" text="Mark All Read" onAction="#handleMarkAllNotificationsRead"
+                            styleClass="btn-secondary"/>
+                    <Button text="Refresh" onAction="#handleManualRefresh" styleClass="btn-secondary"/>
+                </HBox>
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="erp-scroll, chat-messages-scroll">
+                    <VBox fx:id="notificationsFeedBox" spacing="12" style="-fx-padding: 18 22 18 22;"/>
+                </ScrollPane>
+            </VBox>
+
+            <!-- Active Conversation Pane -->
+            <VBox fx:id="activeChatPane" spacing="0" visible="false" managed="false">
+                <!-- Conversation Header -->
+                <HBox alignment="CENTER_LEFT" spacing="12" styleClass="chat-header">
+                    <Label fx:id="chatPartnerAvatar" text="?" styleClass="avatar-circle, avatar-faculty"/>
+                    <VBox spacing="2" HBox.hgrow="ALWAYS" minWidth="0">
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Label fx:id="chatPartnerName" text="Contact Name" styleClass="section-title"/>
+                            <Label fx:id="chatPartnerRolePill" text="FACULTY" styleClass="role-badge"/>
+                        </HBox>
+                        <Label fx:id="chatPartnerDetails" text="-" styleClass="muted-label" wrapText="false"/>
+                    </VBox>
+                    <Label text="Live Sync" styleClass="sync-pill"/>
+                    <Button fx:id="refreshChatBtn" text="Refresh" onAction="#handleManualRefresh"
+                            styleClass="btn-secondary"/>
+                </HBox>
+
+                <!-- Messages Feed -->
+                <ScrollPane fx:id="messagesScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS"
+                            styleClass="erp-scroll, chat-messages-scroll">
+                    <VBox fx:id="messagesBox" spacing="8" style="-fx-padding: 18 22 18 22;"/>
+                </ScrollPane>
+
+                <!-- Message Composer Bar -->
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="chat-composer">
+                    <TextField fx:id="messageInputField" promptText="Write a message and press Enter to send..."
+                               HBox.hgrow="ALWAYS" onAction="#handleSendMessage"
+                               styleClass="erp-input, chat-input"/>
+                    <Button fx:id="sendBtn" text="Send" onAction="#handleSendMessage"
+                            prefWidth="96" styleClass="btn-primary"/>
+                </HBox>
+            </VBox>
+        </StackPane>
+
+    </HBox>
+</VBox>
