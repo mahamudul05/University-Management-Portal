@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<BorderPane prefHeight="660.0" prefWidth="1000.0"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.diu.portal.controller.LoginController"
+            stylesheets="@styles.css"
+            styleClass="login-root">
+
+    <!-- Top institutional strip -->
+    <top>
+        <VBox spacing="0">
+            <HBox alignment="CENTER_LEFT" spacing="12"
+                  style="-fx-background-color: #172B4D; -fx-padding: 13 28 13 28;">
+                <VBox spacing="1">
+                    <Label text="Daffodil International University"
+                           style="-fx-text-fill: #FFFFFF; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+                    <Label text="Academic Enterprise Resource Planning Portal"
+                           style="-fx-text-fill: #CBD5E1; -fx-font-size: 11.5px;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnThemeToggle" text="Dark Mode" onAction="#handleThemeToggle" styleClass="theme-toggle-btn">
+                    <graphic>
+                        <SVGPath content="M12.5 9.8A5.8 5.8 0 0 1 6.2 3.5c0-.6.1-1.2.3-1.7A6 6 0 1 0 14.2 9.5c-.5.2-1.1.3-1.7.3z"
+                                 styleClass="theme-icon" scaleX="0.88" scaleY="0.88"/>
+                    </graphic>
+                </Button>
+                <Label text="Official University ERP" styleClass="topbar-brand-badge"/>
+            </HBox>
+            <Region styleClass="diu-accent-strip"/>
+        </VBox>
+    </top>
+
+    <!-- Center Login Card -->
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="erp-scroll">
+            <VBox alignment="CENTER" spacing="14" style="-fx-padding: 24;">
+                <VBox alignment="CENTER_LEFT" spacing="16" maxWidth="450" prefWidth="450"
+                      styleClass="login-card">
+
+                    <!-- Official DIU Logo + Welcome Header -->
+                    <VBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fx:id="loginLogoView" fitHeight="50.0" preserveRatio="true" smooth="true">
+                            <image>
+                                <Image url="@diu_logo.png"/>
+                            </image>
+                        </ImageView>
+                        <VBox spacing="4">
+                            <Label text="University Management System" styleClass="login-title"/>
+                            <Label fx:id="welcomeSubtitleLabel"
+                                   text="Select your portal and sign in with your institutional credentials."
+                                   styleClass="login-subtitle" wrapText="true"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Portal Role Selector -->
+                    <HBox spacing="6" styleClass="portal-switcher">
+                        <Button fx:id="btnStudentPortal" text="Student" onAction="#selectStudentPortal"
+                                HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="portal-tab-active"/>
+                        <Button fx:id="btnFacultyPortal" text="Faculty" onAction="#selectFacultyPortal"
+                                HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="portal-tab"/>
+                        <Button fx:id="btnAdminPortal" text="Admin" onAction="#selectAdminPortal"
+                                HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="portal-tab"/>
+                    </HBox>
+
+                    <!-- Form Fields -->
+                    <VBox spacing="13">
+                        <VBox spacing="5">
+                            <Label fx:id="identifierLabel" text="Student Email" styleClass="field-label"/>
+                            <TextField fx:id="usernameField" promptText="Enter your registered student email"
+                                       prefHeight="40" styleClass="erp-input"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label fx:id="passwordLabel" text="Student ID" styleClass="field-label"/>
+                            <StackPane>
+                                <PasswordField fx:id="passwordField" promptText="Enter your Student ID (or updated password)"
+                                               prefHeight="40" styleClass="erp-input"/>
+                                <TextField fx:id="passwordVisibleField" promptText="Enter your Student ID (or updated password)"
+                                           prefHeight="40" visible="false" managed="false"
+                                           styleClass="erp-input"/>
+                            </StackPane>
+                            <CheckBox fx:id="showPasswordCheckBox" text="Show password"
+                                      onAction="#handleShowPassword"/>
+                        </VBox>
+
+                        <!-- Student Initial Credential Hint -->
+                        <Label fx:id="studentHintLabel"
+                               text="First-time Student login: enter your registered DIU email and Student ID. You will be prompted to set a personal password."
+                               maxWidth="Infinity" wrapText="true" styleClass="hint-banner"/>
+
+                        <!-- Validation / Error Message -->
+                        <Label fx:id="errorLabel" text="" visible="false" managed="false"
+                               maxWidth="Infinity" wrapText="true" styleClass="error-banner"/>
+
+                        <!-- Login Button -->
+                        <Button fx:id="loginButton" text="Sign In to Student Portal" onAction="#handleLogin"
+                                defaultButton="true" maxWidth="Infinity" prefHeight="42"
+                                styleClass="btn-primary"/>
+                    </VBox>
+                </VBox>
+
+                <Label text="Daffodil International University  •  Academic Administration System"
+                       styleClass="muted-label"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
