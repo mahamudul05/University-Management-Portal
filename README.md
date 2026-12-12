@@ -667,18 +667,130 @@ Full verified accounts are listed in [`LOGIN_CREDENTIALS.md`](LOGIN_CREDENTIALS.
 
 <a id="team"></a>
 
-## 👥 Team Members
+## 👥 Team Members & Individual Contributions
 
-| Name | Role | Repository Attribution Note |
-| --- | --- | --- |
-| **Mahamudul Haque** | **Team Leader** | Appears as author on the two initial scaffolding commits (`175517a`, `bf6c1a2`). |
-| **Shohanur Rahman Shourav** | **Team Member** | Contribution scope not separately verifiable in `.git` history. |
-| **Jakirul Islam** | **Team Member** | Contribution scope not separately verifiable in `.git` history. |
-| **Fatima Isharat Orony** | **Team Member** | Contribution scope not separately verifiable in `.git` history. |
-| **Anika Tasen Urbe** | **Team Member** | Contribution scope not separately verifiable in `.git` history. |
+<table>
+  <thead>
+    <tr>
+      <th align="left">Team Member</th>
+      <th align="left">Role</th>
+      <th align="left">Assigned Module</th>
+      <th align="center">Java Files</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Mahamudul Haque</strong></td>
+      <td><img src="https://img.shields.io/badge/%E2%98%85%20Team%20Leader-D97706?style=flat-square" alt="Team Leader" /></td>
+      <td>Authentication &amp; Profile Management</td>
+      <td align="center"><img src="https://img.shields.io/badge/7%20Java%20Files-1E3A8A?style=flat-square" alt="7 Java Files" /></td>
+    </tr>
+    <tr>
+      <td><strong>Shohanur Rahman Shourav</strong></td>
+      <td><img src="https://img.shields.io/badge/Team%20Member-475569?style=flat-square" alt="Team Member" /></td>
+      <td>Academic Management</td>
+      <td align="center"><img src="https://img.shields.io/badge/8%20Java%20Files-0F766E?style=flat-square" alt="8 Java Files" /></td>
+    </tr>
+    <tr>
+      <td><strong>Jakirul Islam</strong></td>
+      <td><img src="https://img.shields.io/badge/Team%20Member-475569?style=flat-square" alt="Team Member" /></td>
+      <td>Routine Management</td>
+      <td align="center"><img src="https://img.shields.io/badge/7%20Java%20Files-1E3A8A?style=flat-square" alt="7 Java Files" /></td>
+    </tr>
+    <tr>
+      <td><strong>Fatima Ishrat Orony</strong></td>
+      <td><img src="https://img.shields.io/badge/Team%20Member-475569?style=flat-square" alt="Team Member" /></td>
+      <td>Messaging, Notification &amp; Support</td>
+      <td align="center"><img src="https://img.shields.io/badge/7%20Java%20Files-1E3A8A?style=flat-square" alt="7 Java Files" /></td>
+    </tr>
+    <tr>
+      <td><strong>Anika Tahsen Urbe</strong></td>
+      <td><img src="https://img.shields.io/badge/Team%20Member-475569?style=flat-square" alt="Team Member" /></td>
+      <td>Admin &amp; Common UI Helpers</td>
+      <td align="center"><img src="https://img.shields.io/badge/7%20Java%20Files-1E3A8A?style=flat-square" alt="7 Java Files" /></td>
+    </tr>
+  </tbody>
+</table>
 
-> [!NOTE]
-> Local Git history contains only initial repository setup commits under `Mahamudul Haque`. Individual feature commits and GitHub profile handles are intentionally omitted rather than assumed.
+<details>
+<summary><strong>Mahamudul Haque &mdash; Authentication &amp; Profile Management (7 Java Files)</strong></summary>
+
+| # | Java File | Package | Source Path |
+| :---: | --- | --- | --- |
+| 1 | `User.java` | `model` | [`src/com/diu/portal/model/User.java`](src/com/diu/portal/model/User.java) |
+| 2 | `Student.java` | `model` | [`src/com/diu/portal/model/Student.java`](src/com/diu/portal/model/Student.java) |
+| 3 | `Faculty.java` | `model` | [`src/com/diu/portal/model/Faculty.java`](src/com/diu/portal/model/Faculty.java) |
+| 4 | `LoginController.java` | `controller` | [`src/com/diu/portal/controller/LoginController.java`](src/com/diu/portal/controller/LoginController.java) |
+| 5 | `StudentController.java` | `controller` | [`src/com/diu/portal/controller/StudentController.java`](src/com/diu/portal/controller/StudentController.java) |
+| 6 | `FacultyController.java` | `controller` | [`src/com/diu/portal/controller/FacultyController.java`](src/com/diu/portal/controller/FacultyController.java) |
+| 7 | `ProfileManagementHelper.java` | `controller` | [`src/com/diu/portal/controller/ProfileManagementHelper.java`](src/com/diu/portal/controller/ProfileManagementHelper.java) |
+
+</details>
+
+<details>
+<summary><strong>Shohanur Rahman Shourav &mdash; Academic Management (8 Java Files)</strong></summary>
+
+| # | Java File | Package | Source Path |
+| :---: | --- | --- | --- |
+| 1 | `AcademicAnnouncement.java` | `model` | [`src/com/diu/portal/model/AcademicAnnouncement.java`](src/com/diu/portal/model/AcademicAnnouncement.java) |
+| 2 | `Assignment.java` | `model` | [`src/com/diu/portal/model/Assignment.java`](src/com/diu/portal/model/Assignment.java) |
+| 3 | `Attendance.java` | `model` | [`src/com/diu/portal/model/Attendance.java`](src/com/diu/portal/model/Attendance.java) |
+| 4 | `Course.java` | `model` | [`src/com/diu/portal/model/Course.java`](src/com/diu/portal/model/Course.java) |
+| 5 | `Enrollment.java` | `model` | [`src/com/diu/portal/model/Enrollment.java`](src/com/diu/portal/model/Enrollment.java) |
+| 6 | `ExamResult.java` | `model` | [`src/com/diu/portal/model/ExamResult.java`](src/com/diu/portal/model/ExamResult.java) |
+| 7 | `Presentation.java` | `model` | [`src/com/diu/portal/model/Presentation.java`](src/com/diu/portal/model/Presentation.java) |
+| 8 | `Quiz.java` | `model` | [`src/com/diu/portal/model/Quiz.java`](src/com/diu/portal/model/Quiz.java) |
+
+</details>
+
+<details>
+<summary><strong>Jakirul Islam &mdash; Routine Management (7 Java Files)</strong></summary>
+
+| # | Java File | Package | Source Path |
+| :---: | --- | --- | --- |
+| 1 | `AcademicSchedulingRequest.java` | `model` | [`src/com/diu/portal/model/AcademicSchedulingRequest.java`](src/com/diu/portal/model/AcademicSchedulingRequest.java) |
+| 2 | `FacultyRoutine.java` | `model` | [`src/com/diu/portal/model/FacultyRoutine.java`](src/com/diu/portal/model/FacultyRoutine.java) |
+| 3 | `MasterRoutine.java` | `model` | [`src/com/diu/portal/model/MasterRoutine.java`](src/com/diu/portal/model/MasterRoutine.java) |
+| 4 | `MasterRoutineEntry.java` | `model` | [`src/com/diu/portal/model/MasterRoutineEntry.java`](src/com/diu/portal/model/MasterRoutineEntry.java) |
+| 5 | `RoutineClassSlot.java` | `model` | [`src/com/diu/portal/model/RoutineClassSlot.java`](src/com/diu/portal/model/RoutineClassSlot.java) |
+| 6 | `SectionDesignation.java` | `model` | [`src/com/diu/portal/model/SectionDesignation.java`](src/com/diu/portal/model/SectionDesignation.java) |
+| 7 | `SectionRoutine.java` | `model` | [`src/com/diu/portal/model/SectionRoutine.java`](src/com/diu/portal/model/SectionRoutine.java) |
+
+</details>
+
+<details>
+<summary><strong>Fatima Ishrat Orony &mdash; Messaging, Notification &amp; Support (7 Java Files)</strong></summary>
+
+| # | Java File | Package | Source Path |
+| :---: | --- | --- | --- |
+| 1 | `Message.java` | `model` | [`src/com/diu/portal/model/Message.java`](src/com/diu/portal/model/Message.java) |
+| 2 | `StudentNotification.java` | `model` | [`src/com/diu/portal/model/StudentNotification.java`](src/com/diu/portal/model/StudentNotification.java) |
+| 3 | `SupportTicket.java` | `model` | [`src/com/diu/portal/model/SupportTicket.java`](src/com/diu/portal/model/SupportTicket.java) |
+| 4 | `TicketReply.java` | `model` | [`src/com/diu/portal/model/TicketReply.java`](src/com/diu/portal/model/TicketReply.java) |
+| 5 | `MessagingController.java` | `controller` | [`src/com/diu/portal/controller/MessagingController.java`](src/com/diu/portal/controller/MessagingController.java) |
+| 6 | `NotificationDetailHelper.java` | `controller` | [`src/com/diu/portal/controller/NotificationDetailHelper.java`](src/com/diu/portal/controller/NotificationDetailHelper.java) |
+| 7 | `SupportTicketPanelHelper.java` | `controller` | [`src/com/diu/portal/controller/SupportTicketPanelHelper.java`](src/com/diu/portal/controller/SupportTicketPanelHelper.java) |
+
+</details>
+
+<details>
+<summary><strong>Anika Tahsen Urbe &mdash; Admin &amp; Common UI Helpers (7 Java Files)</strong></summary>
+
+| # | Java File | Package | Source Path |
+| :---: | --- | --- | --- |
+| 1 | `AdminController.java` | `controller` | [`src/com/diu/portal/controller/AdminController.java`](src/com/diu/portal/controller/AdminController.java) |
+| 2 | `AppBranding.java` | `controller` | [`src/com/diu/portal/controller/AppBranding.java`](src/com/diu/portal/controller/AppBranding.java) |
+| 3 | `NavigationManager.java` | `controller` | [`src/com/diu/portal/controller/NavigationManager.java`](src/com/diu/portal/controller/NavigationManager.java) |
+| 4 | `ThemeManager.java` | `controller` | [`src/com/diu/portal/controller/ThemeManager.java`](src/com/diu/portal/controller/ThemeManager.java) |
+| 5 | `UiComponentHelper.java` | `controller` | [`src/com/diu/portal/controller/UiComponentHelper.java`](src/com/diu/portal/controller/UiComponentHelper.java) |
+| 6 | `MasterRoutinePanelHelper.java` | `controller` | [`src/com/diu/portal/controller/MasterRoutinePanelHelper.java`](src/com/diu/portal/controller/MasterRoutinePanelHelper.java) |
+| 7 | `RoutinePanelHelper.java` | `controller` | [`src/com/diu/portal/controller/RoutinePanelHelper.java`](src/com/diu/portal/controller/RoutinePanelHelper.java) |
+
+</details>
+
+> **Total Team Members:** 5 &nbsp;&bull;&nbsp; **Total Assigned Java Files:** 36
+>
+> The University Portal project was divided into five functional modules to support structured module ownership and collaborative software development.
 
 ---
 
@@ -717,5 +829,3 @@ Full verified accounts are listed in [`LOGIN_CREDENTIALS.md`](LOGIN_CREDENTIALS.
 ## 📄 License
 
 No `LICENSE` file exists in this repository, and **no license has been specified**. All project rights remain with the authors unless a license is added explicitly.
-assigns it from faculty rosters and drops it from enrolled students' records.
-- **Data Persistence:** Every CRUD operation synchronously writes back to local serialized data files, ensuring no data loss upon exit.
